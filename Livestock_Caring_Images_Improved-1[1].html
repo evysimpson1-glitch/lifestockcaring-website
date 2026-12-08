@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Livestock Caring — practical, source-backed livestock care information for farmers and rural communities.">
+<title>Livestock Caring | Healthy Animals, Stronger Communities</title>
+<style>
+:root{--forest:#0d3020;--forest2:#1d6040;--leaf:#2f8053;--gold:#e6bb55;--cream:#f5f1e7;--paper:#fffdf9;--ink:#17231b;--muted:#64736a;--line:#dce4de;--red:#b33b32;--blue:#2e668e;--shadow:0 18px 55px rgba(13,48,32,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fbfaf7;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit}.wrap{width:min(1180px,92%);margin:auto}
+header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;padding:18px 0;transition:.25s}
+header.scrolled{background:rgba(10,39,25,.94);backdrop-filter:blur(14px);box-shadow:0 10px 30px #0002}.nav{display:flex;align-items:center;justify-content:space-between}.brand{font-size:24px;font-weight:950;letter-spacing:-1.2px;text-decoration:none}.brand span{color:var(--gold)}
+nav{display:flex;gap:24px;align-items:center}nav a{text-decoration:none;font-size:14px;font-weight:850}.navbtn{border:1px solid #ffffff55;border-radius:999px;padding:10px 15px}
+.hero{min-height:760px;position:relative;display:flex;align-items:flex-end;overflow:hidden;color:#fff;background-color:#173c29;background:
+linear-gradient(90deg,rgba(4,20,12,.91) 0%,rgba(4,20,12,.69) 47%,rgba(4,20,12,.26) 100%),
+url("https://images.unsplash.com/photo-1676230088430-47b76cb5ce90?auto=format&fit=crop&w=2200&q=88") center/cover}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(transparent,#fbfaf7)}
+.hero-content{position:relative;z-index:2;padding:160px 0 120px;max-width:800px}.kicker{color:#f1d17c;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:950}
+.hero h1{font-size:clamp(50px,7vw,88px);line-height:.92;letter-spacing:-4px;margin:18px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{max-width:690px;color:#e5eee8;font-size:19px;line-height:1.65}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{border:0;text-decoration:none;border-radius:999px;padding:14px 20px;font-weight:950;display:inline-flex;align-items:center;gap:8px}.primary{background:var(--gold);color:#17251b}.ghost{background:#ffffff15;border:1px solid #ffffff55;color:#fff}
+.hero-farmer{position:absolute;right:6%;bottom:145px;z-index:3;width:180px;height:180px;border-radius:50%;object-fit:cover;border:6px solid #ffffffcc;box-shadow:0 15px 45px #0005}
+.hero-caption{position:absolute;right:6%;bottom:92px;z-index:4;background:#fff;color:var(--forest);padding:8px 12px;border-radius:999px;font-size:11px;font-weight:900}
+.trust{position:relative;z-index:5;margin-top:-60px}.trustbar{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:24px;padding:22px 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.trustitem strong{display:block;font-size:16px}.trustitem span{font-size:12px;color:var(--muted);line-height:1.4}
+section{padding:88px 0}.head{max-width:790px;margin-bottom:34px}.eyebrow{font-size:12px;font-weight:950;letter-spacing:2.5px;text-transform:uppercase;color:var(--leaf)}h2{font-size:clamp(35px,4.5vw,54px);line-height:1;letter-spacing:-2px;margin:10px 0 14px}.head p{color:var(--muted);line-height:1.7}
+.animals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.animal{background:#fff;border:1px solid var(--line);padding:0;border-radius:24px;overflow:hidden;text-align:left;box-shadow:0 8px 28px #1235240d;transition:.2s}.animal:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.animal:hover img{transform:scale(1.025)}.animal img{display:block;width:100%;height:240px;object-fit:cover;object-position:center;background:#e8eee8;transition:transform .25s ease}.animal-body{padding:19px}.animal h3{margin:0 0 6px;font-size:20px}.animal p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.animal small{display:block;margin-top:13px;color:var(--forest2);font-weight:950}
+#finder{background:var(--cream)}.finder{display:grid;grid-template-columns:300px 1fr;gap:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 8px 30px #1235240c}.selected{display:flex;gap:12px;align-items:center;background:#f0f6f1;padding:12px;border-radius:16px}.selected img{width:58px;height:58px;border-radius:13px;object-fit:cover}.selected span{display:block;color:var(--muted);font-size:11px;margin-top:2px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 10px;font-size:12px;font-weight:850}
+.searchline{display:flex;gap:9px;background:#f7f9f6;border:1px solid var(--line);border-radius:17px;padding:7px}.searchline input{flex:1;border:0;outline:0;background:transparent;padding:14px;font-size:16px;min-width:0}.searchline button{border:0;background:var(--forest);color:#fff;border-radius:12px;padding:0 19px;font-weight:950}.photo-tools{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}.photo-btn{border:1px solid var(--line);background:#fff;color:var(--forest);border-radius:13px;padding:10px 13px;font-weight:900;display:inline-flex;align-items:center;gap:7px}.photo-btn:hover{background:#eef5ef}.photo-preview{display:none;margin-top:12px;padding:10px;background:#f7f9f6;border:1px solid var(--line);border-radius:16px}.photo-preview.show{display:flex;gap:12px;align-items:center}.photo-preview img{width:82px;height:82px;object-fit:cover;border-radius:12px}.photo-preview strong{display:block}.photo-preview span{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.45}.photo-note{margin:9px 2px 0;color:var(--muted);font-size:12px;line-height:1.45}
+.answer{display:none;margin-top:18px;border:1px solid var(--line);border-radius:20px;padding:22px}.answer.show{display:block}.tag{display:inline-block;background:#e8f3eb;color:var(--forest2);border-radius:999px;padding:7px 10px;font-size:11px;font-weight:950}.answer h3{font-size:24px;margin:10px 0}.answer p,.answer li{color:#56655c;line-height:1.65}.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.answer-card{background:#f7f9f6;border-radius:15px;padding:15px}.answer-card h4{margin:0 0 7px}.warning{margin-top:15px;background:#fff2ef;border-left:4px solid var(--red);padding:14px;border-radius:10px;color:#63352f;font-size:13px;line-height:1.6}.helpbox{margin-top:15px;background:#eef6f0;border:1px solid #cfe0d4;border-radius:16px;padding:16px}.helpbox h4{margin:0 0 8px;color:var(--forest)}.helpbox p{margin:6px 0;color:#56655c}.contactrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.callbtn,.linkbtn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border-radius:11px;padding:10px 12px;font-weight:900;font-size:12px}.callbtn{background:var(--forest);color:#fff}.linkbtn{background:#fff;border:1px solid var(--line);color:var(--forest2)}
+.topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.topic{background:#fff;border:1px solid var(--line);border-radius:22px;padding:23px}.icon{font-size:28px}.topic h3{margin:10px 0 7px}.topic p,.topic li{font-size:14px;color:var(--muted);line-height:1.6}.topic ul{padding-left:18px}
+.guides{background:#eef4ef}.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.guide{background:#fff;border:1px solid var(--line);border-radius:22px;padding:23px}.guide h3{margin-top:0}.guide p,.guide li{color:var(--muted);line-height:1.6;font-size:14px}
+.emergency{background:var(--forest);color:#fff}.emergency .head p{color:#cad9cf}.emgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.em{border:1px solid #ffffff22;background:#ffffff0b;border-radius:22px;padding:23px}.em h3{margin-top:0}.em p,.em li{color:#d6e2da;line-height:1.65}.em strong{color:#fff}
+.sources{background:#f1f4f0}.sourcegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.source{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px}.source h3{margin-top:0}.source p{font-size:13px;color:var(--muted);line-height:1.55}.source a{color:var(--forest2);font-weight:900;font-size:13px}
+footer{background:#0a2819;color:#d9e6de;padding:45px 0}.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}.foot p,.foot li{font-size:13px;color:#9eb1a5;line-height:1.65}.foot ul{list-style:none;padding:0}.foot a{text-decoration:none}.copy{border-top:1px solid #ffffff18;margin-top:25px;padding-top:18px;color:#81988b;font-size:11px}
+@media(max-width:950px){.animals{grid-template-columns:repeat(2,1fr)}.trustbar{grid-template-columns:repeat(2,1fr)}.finder{grid-template-columns:1fr}.topic-grid,.sourcegrid,.guide-grid{grid-template-columns:repeat(2,1fr)}.hero-farmer{right:5%;bottom:150px;width:140px;height:140px}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){nav{display:none}.hero{min-height:760px}.hero-content{padding-bottom:105px}.hero h1{font-size:53px;letter-spacing:-2.5px}.hero p{font-size:17px}.hero-farmer{width:94px;height:94px;right:7%;bottom:183px;border-width:4px}.hero-caption{right:7%;bottom:145px}.trustbar,.animals,.topic-grid,.sourcegrid,.guide-grid,.emgrid,.foot{grid-template-columns:1fr}.answer-grid{grid-template-columns:1fr}.searchline{flex-direction:column}.searchline button{padding:14px}.animal img{height:230px}}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap nav">
+<a class="brand" href="#home">Livestock <span>Caring</span></a>
+<nav><a href="#animals">Animals</a><a href="#finder">Find a problem</a><a href="#learn">Learn</a><a href="#help">Veterinary help</a><a href="#sources" class="navbtn">Sources</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="home">
+<div class="wrap hero-content">
+<div class="kicker">Community livestock information platform</div>
+<h1>Healthy Animals.<br><em>Stronger Communities.</em></h1>
+<p>Practical, easy-to-understand livestock information for farmers and families — from feeding and daily care to injuries, parasites, warning signs and knowing when professional help is needed.</p>
+<div class="actions"><a class="btn primary" href="#animals">🐄 Choose an animal</a><a class="btn ghost" href="#finder">🔎 Find help</a></div>
+</div>
+<img class="hero-farmer" src="https://unsplash.com/photos/zSn8VuwV7Kg/download?force=true" alt="Farmer with livestock">
+<div class="hero-caption">Real farm photography</div>
+</section>
+
+<div class="wrap trust"><div class="trustbar">
+<div class="trustitem"><strong>Real animal guides</strong><span>Species-specific information, not one-size-fits-all advice.</span></div>
+<div class="trustitem"><strong>Source-backed</strong><span>Built around veterinary and official animal-health references.</span></div>
+<div class="trustitem"><strong>Safety first</strong><span>Clear red flags for urgent professional care.</span></div>
+<div class="trustitem"><strong>Made for phones</strong><span>Simple navigation for farmers using mobile devices.</span></div>
+</div></div>
+
+<section id="animals"><div class="wrap">
+<div class="head"><div class="eyebrow">Start with the animal</div><h2>What animal are you caring for?</h2><p>Select an animal to focus the help centre. The first version covers common livestock found on small and family farms.</p></div>
+<div class="animals" id="animalGrid"></div>
+</div></section>
+
+<section id="finder"><div class="wrap">
+<div class="head"><div class="eyebrow">Livestock problem finder</div><h2>Tell us what you are seeing</h2><p>Choose an animal, then describe the problem in ordinary words. The website returns general educational guidance, warning signs and prevention information.</p></div>
+<div class="finder">
+<aside class="panel"><h3>Selected animal</h3><div class="selected" id="selected"><div style="font-size:30px">🐄</div><div><strong>No animal selected</strong><span>Choose one above</span></div></div><hr style="border:0;border-top:1px solid var(--line);margin:21px 0"><strong>Quick questions</strong><div class="chips">
+<button class="chip" onclick="quick('not eating')">Not eating</button><button class="chip" onclick="quick('wound')">Wound</button><button class="chip" onclick="quick('limping')">Limping</button><button class="chip" onclick="quick('diarrhoea')">Diarrhoea</button><button class="chip" onclick="quick('ticks')">Ticks</button><button class="chip" onclick="quick('feeding')">What to feed?</button><button class="chip" onclick="quick('coughing')">Coughing</button><button class="chip" onclick="quick('weight loss')">Weight loss</button></div></aside>
+<div class="panel"><div class="searchline"><input id="query" placeholder="Example: my cow has a small cut from a wire and it is bleeding"><button onclick="findProblem()">Search</button></div><div class="photo-tools"><label class="photo-btn" for="galleryInput">🖼️ Gallery</label><input id="galleryInput" type="file" accept="image/*" hidden onchange="photoSelected(this,'gallery')"><label class="photo-btn" for="cameraInput">📷 Camera</label><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden onchange="photoSelected(this,'camera')"></div><div class="photo-note">Add a clear photo of the animal or affected area. On supported phones, Camera opens the rear camera and Gallery lets you choose an existing photo.</div><div class="photo-preview" id="photoPreview"><img id="photoImage" alt="Uploaded livestock photo"><div><strong id="photoTitle">Photo added</strong><span id="photoText">Describe what you see below so the guide can give the relevant educational steps.</span></div></div><div class="answer" id="answer"></div></div>
+</div></div></section>
+
+<section id="learn"><div class="wrap">
+<div class="head"><div class="eyebrow">Everyday livestock knowledge</div><h2>Useful information before a problem becomes serious</h2><p>The aim is simple: help an owner notice changes early, understand the basics and know when online information is no longer enough.</p></div>
+<div class="topic-grid">
+<article class="topic"><div class="icon">🌾</div><h3>Feed & nutrition</h3><p>Feed needs differ by species, age, body condition, pregnancy/lactation and production goal.</p><ul><li>Introduce major diet changes gradually.</li><li>Provide suitable roughage/fibre where appropriate.</li><li>Keep clean water available.</li></ul></article>
+<article class="topic"><div class="icon">🩹</div><h3>Wounds & injuries</h3><p>Regular observation can catch small injuries before they worsen.</p><ul><li>Look for cuts, swelling, bleeding and pain.</li><li>Prevent further trauma.</li><li>Deep, contaminated or worsening wounds need professional assessment.</li></ul></article>
+<article class="topic"><div class="icon">🪲</div><h3>Ticks & parasites</h3><p>Parasites can reduce condition and productivity and may transmit disease.</p><ul><li>Watch for weight loss, poor growth or anaemia.</li><li>Inspect skin/hair for external parasites.</li><li>Use control plans appropriate to the species and local conditions.</li></ul></article>
+<article class="topic"><div class="icon">🏠</div><h3>Housing & hygiene</h3><p>Good housing supports welfare and can reduce exposure to avoidable hazards.</p><ul><li>Keep feeding and living areas clean.</li><li>Provide appropriate shelter and ventilation.</li><li>Reduce overcrowding where possible.</li></ul></article>
+<article class="topic"><div class="icon">👀</div><h3>Daily health check</h3><p>A short daily routine helps owners notice changes.</p><ul><li>Is the animal eating and drinking?</li><li>Is it standing and walking normally?</li><li>Are behaviour, breathing and droppings normal?</li></ul></article>
+<article class="topic"><div class="icon">📒</div><h3>Farm records</h3><p>Simple records can make veterinary conversations much more useful.</p><ul><li>Record illness/injury dates.</li><li>Record births, deaths and treatments.</li><li>Keep identification and vaccination information organised.</li></ul></article>
+</div></div></section>
+
+<section class="guides"><div class="wrap">
+<div class="head"><div class="eyebrow">Quick species guides</div><h2>What each animal needs</h2><p>These are high-level starting points. Exact diets, vaccination programmes, parasite control and treatment decisions should be adapted with professional/local guidance.</p></div>
+<div class="guide-grid">
+<div class="guide"><h3>🐄 Cattle</h3><ul><li>Roughage/pasture is central to many cattle diets; supplements depend on production stage and forage quality.</li><li>Watch for poor appetite, lameness, abnormal discharge, diarrhoea, coughing and sudden changes in behaviour.</li><li>Ticks and internal parasites can affect health and productivity.</li></ul></div>
+<div class="guide"><h3>🐐 Goats</h3><ul><li>Goat nutrition must support forage intake and appropriate minerals without sudden diet changes.</li><li>Internal parasites can cause weight loss, poor growth, anaemia and diarrhoea.</li><li>External parasites can cause itching, hair loss and loss of condition.</li></ul></div>
+<div class="guide"><h3>🐑 Sheep</h3><ul><li>Good forage, clean water and appropriate mineral nutrition are important.</li><li>Parasites may cause weight loss, poor growth, anaemia, diarrhoea or coughing.</li><li>Hoof and body-condition checks are useful routine observations.</li></ul></div>
+<div class="guide"><h3>🐔 Chickens</h3><ul><li>Provide appropriate poultry feed, clean water and dry, well-managed housing.</li><li>Watch the flock for reduced eating/drinking, diarrhoea, respiratory signs, injuries and unusual deaths.</li><li>Mites, lice, ticks, worms and coccidia can affect poultry.</li></ul></div>
+<div class="guide"><h3>🐖 Pigs</h3><ul><li>Use balanced feed appropriate to the pig's growth or reproductive stage and provide clean water.</li><li>Nutrition problems can have nonspecific signs, so diagnosis may require professional assessment.</li><li>Watch appetite, growth, breathing, diarrhoea, skin changes and movement.</li></ul></div>
+<div class="guide"><h3>🐎 Horses</h3><ul><li>Forage is a major part of most horse diets; changes should be gradual.</li><li>Watch for colic signs, lameness, wounds, abnormal breathing or reduced appetite.</li><li>Sudden severe pain, collapse or inability to stand needs urgent veterinary care.</li></ul></div>
+<div class="guide"><h3>🫏 Donkeys</h3><ul><li>Donkeys need appropriate forage, water, shelter and regular hoof care.</li><li>Monitor body condition, appetite, movement and skin for changes.</li><li>Persistent pain, lameness or refusal to eat needs professional assessment.</li></ul></div>
+<div class="guide"><h3>🦆 Ducks</h3><ul><li>Provide clean water, appropriate feed and a dry, secure resting area.</li><li>Watch for breathing problems, diarrhoea, weakness, injuries or unusual deaths.</li><li>Good hygiene and flock management help reduce disease risk.</li></ul></div>
+</div></div></section>
+
+<section class="emergency"><div class="wrap">
+<div class="head"><div class="eyebrow" style="color:#e9c96f">Do not wait</div><h2>When an animal needs professional help</h2><p>Online information cannot examine an animal. These signs should push the owner toward prompt veterinary or animal-health advice.</p></div>
+<div class="emgrid">
+<div class="em"><h3>🚨 Urgent signs</h3><ul><li>Severe breathing difficulty</li><li>Collapse or inability to stand</li><li>Major/uncontrolled bleeding</li><li>Severe or rapidly worsening pain</li><li>Repeated seizures or severe neurological signs</li><li>Sudden unexplained deaths</li></ul></div>
+<div class="em"><h3>⚠️ Protect the herd/flock</h3><p>If several animals develop similar signs, or a serious contagious disease is suspected, contact the relevant animal-health authority/state veterinarian. <strong>Do not move affected animals unless instructed.</strong> Disease-control requirements can be legally regulated in South Africa.</p><p>Do not start prescription medicines, antibiotics or livestock drugs based only on a website result.</p></div>
+</div></div></section>
+
+<section class="sources" id="help"><div class="wrap"><div class="head"><div class="eyebrow">When you need a professional</div><h2>Get help when the signs are serious.</h2><p>Livestock Caring can help you understand what to check, but it should not replace a veterinarian or official animal-health service.</p></div><div class="sourcegrid"><div class="source"><h3>📞 National Agriculture Call Centre</h3><p>For South African agriculture and animal-health information, the Department of Agriculture lists the national call centre at <strong>0800 007 095</strong>.</p><a class="callbtn" href="tel:0800007095">📞 Call 0800 007 095</a></div><div class="source"><h3>🩺 Animal Health</h3><p>The national Department of Agriculture's Animal Health directorate can be contacted on <strong>012 319 7456</strong> for animal-health matters.</p><a class="callbtn" href="tel:0123197456">📞 Call 012 319 7456</a></div><div class="source"><h3>🔎 Find a registered vet</h3><p>The South African Veterinary Council provides a list of practising veterinary professionals and registered facilities in South Africa.</p><a class="linkbtn" href="https://savc.org.za/public-infomation/list-of-all-practising-professionals-and-registered-facilities/" target="_blank" rel="noopener">Find registered professionals →</a></div></div></div></section>
+
+<section class="sources" id="sources"><div class="wrap">
+<div class="head"><div class="eyebrow">Trust & sources</div><h2>Information should be traceable</h2><p>Livestock Caring is an educational project. The production version should attach a source to each article and review medical/veterinary content with a qualified animal-health professional.</p></div>
+<div class="sourcegrid">
+<div class="source"><h3>🇿🇦 South African Government</h3><p>Official legislation and regulations provide the legal framework for animal-health control.</p><a href="https://www.gov.za/documents/notices/animal-health-act-animal-health-regulations-29-may-2026" target="_blank" rel="noopener">View current regulations →</a></div>
+<div class="source"><h3>🩺 Department of Agriculture</h3><p>National animal-production and health information, including disease prevention and control responsibilities.</p><a href="https://nda.gov.za/" target="_blank" rel="noopener">Visit the department →</a></div>
+<div class="source"><h3>📚 Merck Veterinary Manual</h3><p>Veterinary reference material used to inform the prototype's general health and nutrition sections.</p><a href="https://www.merckvetmanual.com/" target="_blank" rel="noopener">Open veterinary manual →</a></div><div class="source"><h3>🩺 South African Veterinary Council</h3><p>Use the SAVC public list to check practising veterinary professionals and registered facilities.</p><a href="https://savc.org.za/public-infomation/list-of-all-practising-professionals-and-registered-facilities/" target="_blank" rel="noopener">Find registered professionals →</a></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+<div><div class="brand">Livestock <span>Caring</span></div><p><strong>Healthy Animals, Stronger Communities.</strong><br>A community-focused livestock information project designed to make useful animal-care knowledge easier to find and understand.</p></div>
+<div><h4>Explore</h4><ul><li><a href="#animals">Animals</a></li><li><a href="#finder">Problem finder</a></li><li><a href="#learn">Knowledge</a></li><li><a href="#help">Veterinary help</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<div><h4>Safety</h4><p>This website gives general educational information. It does not diagnose animals or prescribe medication. Veterinary and official animal-health advice should take priority.</p></div>
+</div><div class="wrap copy">© 2026 Livestock Caring • Zaio Build Challenge • Real-photo credits should be retained/verified before public deployment.</div></footer>
+
+<script>
+const animals=[
+{name:"Cattle",emoji:"🐄",desc:"Feeding, wounds, lameness, parasites and herd health.",img:"https://images.pexels.com/photos/16616716/pexels-photo-16616716.jpeg?auto=compress&cs=tinysrgb&w=1200"},
+{name:"Goats",emoji:"🐐",desc:"Nutrition, parasites, wounds, diarrhoea and daily care.",img:"https://images.pexels.com/photos/8432736/pexels-photo-8432736.jpeg?auto=compress&cs=tinysrgb&w=1200"},
+{name:"Sheep",emoji:"🐑",desc:"Feed, hoof care, parasites, lamb care and warning signs.",img:"https://images.pexels.com/photos/18692760/pexels-photo-18692760.jpeg?auto=compress&cs=tinysrgb&w=1200"},
+{name:"Chickens",emoji:"🐔",desc:"Feed, water, housing, injuries and flock health.",img:"https://images.pexels.com/photos/26625882/pexels-photo-26625882.jpeg?auto=compress&cs=tinysrgb&w=1200"},
+{name:"Pigs",emoji:"🐖",desc:"Nutrition, hygiene, housing and health observations.",img:"https://images.pexels.com/photos/28949549/pexels-photo-28949549.jpeg?auto=compress&cs=tinysrgb&w=1200"},
+{name:"Horses",emoji:"🐎",desc:"Feeding, movement, wounds and routine care.",img:"https://images.pexels.com/photos/11012609/pexels-photo-11012609.jpeg?auto=compress&cs=tinysrgb&w=1200"},
+{name:"Donkeys",emoji:"🫏",desc:"Feed, water, hoof care, wounds and body condition.",img:"https://images.pexels.com/photos/32582759/pexels-photo-32582759.jpeg?auto=compress&cs=tinysrgb&w=1200"},
+{name:"Ducks",emoji:"🦆",desc:"Feed, water, housing, flock health and hygiene.",img:"https://images.pexels.com/photos/28505049/pexels-photo-28505049.jpeg?auto=compress&cs=tinysrgb&w=1200"}
+];
+let selected=null;
+document.getElementById("animalGrid").innerHTML=animals.map((a,i)=>`<button class="animal" onclick="choose(${i})"><img src="${a.img}" alt="Real photograph of ${a.name}" loading="lazy" decoding="async"><div class="animal-body"><h3>${a.emoji} ${a.name}</h3><p>${a.desc}</p><small>Open ${a.name} help →</small></div></button>`).join("");
+
+function choose(i){
+ selected=animals[i];
+ document.getElementById("selected").innerHTML=`<img src="${selected.img}" alt="${selected.name}"><div><strong>${selected.emoji} ${selected.name}</strong><span>Ready for your question</span></div>`;
+ document.getElementById("finder").scrollIntoView({behavior:"smooth"});
+}
+function quick(q){document.getElementById("query").value=q;findProblem()}
+function photoSelected(input,source){
+ const file=input.files&&input.files[0]; if(!file)return;
+ const preview=document.getElementById("photoPreview"),img=document.getElementById("photoImage");
+ const title=document.getElementById("photoTitle"),text=document.getElementById("photoText");
+ img.src=URL.createObjectURL(file); preview.classList.add("show");
+ title.textContent=source==='camera' ? "📷 Photo taken" : "🖼️ Photo added";
+ text.textContent="Photo ready. Describe the problem in the search box, for example: “my cow has a cut on its leg and it is bleeding”. The guide will use your animal and description to provide general care steps.";
+}
+function findProblem(){
+ const q=document.getElementById("query").value.trim().toLowerCase(),box=document.getElementById("answer");
+ if(!selected){box.className="answer show";box.innerHTML="<h3>Choose an animal first</h3><p>Select the animal you are caring for above. That lets the guide make the result more relevant.</p>";return}
+ if(!q){box.className="answer show";box.innerHTML="<h3>Tell us what you are seeing</h3><p>Try “my cow is not eating”, “my goat has a wound”, “my chickens have ticks”, or “what should I feed my sheep?”</p>";return}
+ let title="General health concern",why="Many different conditions can produce similar signs. A website cannot diagnose the animal.",check="Keep the animal safe, provide access to clean water where appropriate, observe appetite, drinking, movement and behaviour, and record what you notice.",next="If the problem persists, worsens, or the animal is weak or in severe pain, contact a veterinarian or qualified animal-health professional.";
+ if(/wound|cut|injur|bleed/.test(q)){title="Wound or injury";why="A small wire cut may heal well if it is cleaned promptly and protected, but contamination, deeper tissue damage and continued bleeding can cause complications.";check="Move the cow away from the wire and handle it calmly and safely. If it is bleeding, hold clean gauze or a clean cloth firmly against the cut until the bleeding slows or stops. Then gently flush the wound with plenty of clean running water or sterile saline to remove dirt. Do not scrub the inside of the wound. Do not pour hydrogen peroxide, bleach, detergent or other harsh chemicals into it because they can damage healing tissue. If practical, cover it with a clean, non-stick dressing and keep the area as clean as possible.";next="Check the wound at least daily for increasing swelling, heat, bad smell, pus, worsening pain, maggots or failure to improve. Contact a veterinarian/animal-health professional if the cut is deep or gaping, contaminated, near a joint or eye, exposes deeper tissue, keeps bleeding, or the cow becomes weak, very painful, stops eating or cannot move normally. Small wounds should still be watched closely because flies can be attracted to fresh wounds."}
+ else if(/not eating|no appetite|feeding|feed|food|what.*eat/.test(q)){title="Feeding or loss of appetite";why="Nutritional needs vary greatly by species, age, body condition, pregnancy/lactation and production goal.",check="Check feed quality, access to water and whether there has been a sudden diet change. Compare the animal's appetite with its normal behaviour.",next="A complete loss of appetite, weakness, severe diarrhoea or rapid deterioration needs professional assessment."}
+ else if(/diarr|runny|loose stool|dropping/.test(q)){title="Diarrhoea or abnormal droppings";why="Diarrhoea may have infectious, parasitic, nutritional or other causes.",check="Monitor hydration and overall condition. Keep the environment clean and note how many animals are affected and for how long.",next="Young, weak, dehydrated or rapidly worsening animals need prompt professional advice; several affected animals may indicate a herd/flock problem."}
+ else if(/tick|worm|parasite|lice|mite/.test(q)){title="Possible parasite problem";why="Parasites can cause poor growth, weight loss, anaemia, itching and reduced productivity; the pattern varies by species and location.",check="Inspect skin/hair or feathers where appropriate and observe body condition. Keep records of previous parasite-control measures.",next="Ask an animal-health professional about an appropriate control plan. Avoid repeated or unnecessary deworming because resistance can reduce treatment effectiveness."}
+ else if(/limp|lameness|hoof|leg|walk/.test(q)){title="Limping or movement problem";why="Lameness can arise from injury, hoof problems, infection or other conditions.",check="Reduce opportunities for further injury and observe the affected limb without forcing painful movement. Note sudden versus gradual onset.",next="Severe or sudden lameness, inability to stand, obvious deformity or severe pain needs veterinary assessment."}
+ else if(/cough|breath|breathing|nose|discharge/.test(q)){title="Coughing or breathing concern";why="Respiratory signs have many possible causes, including infectious and environmental causes.",check="Reduce stress, observe breathing and note whether other animals are affected. Improve ventilation if housing is poorly ventilated without exposing animals to extreme weather.",next="Severe breathing difficulty, collapse or rapid deterioration is urgent."}
+ else if(/weight|thin|losing/.test(q)){title="Weight loss or poor condition";why="Weight loss is a sign, not a diagnosis. Causes can include inadequate nutrition, parasites, chronic disease and management problems.",check="Review feed and water access, body condition, appetite and parasite history. Record whether other animals are affected.",next="Persistent or rapid weight loss should be assessed by a veterinarian/animal-health professional."}
+ box.className="answer show";
+ box.innerHTML=`<span class="tag">${selected.emoji} ${selected.name} • Educational guidance</span><h3>${title}</h3><div class="answer-grid"><div class="answer-card"><h4>What it could mean</h4><p>${why}</p></div><div class="answer-card"><h4>What you can check</h4><p>${check}</p></div><div class="answer-card"><h4>What to do next</h4><p>${next}</p></div><div class="answer-card"><h4>Important</h4><p>This guide does not diagnose disease or prescribe medication. Species-specific veterinary advice should take priority.</p></div></div><div class="warning"><strong>🚨 Urgent:</strong> severe breathing difficulty, collapse/inability to stand, major bleeding, severe pain, repeated seizures, or sudden unexplained deaths require prompt professional help. If several animals become sick or die, contact the relevant animal-health authority/state veterinarian and follow movement-control instructions.</div><div class="helpbox"><h4>🩺 Need a professional?</h4><p>Before calling, note the animal species, how many animals are affected, when the problem started, what you can see, whether the animal is eating/drinking, and whether the problem is getting worse. If you have a photo, keep it ready to show the professional.</p><div class="contactrow"><a class="callbtn" href="tel:0800007095">📞 Agriculture: 0800 007 095</a><a class="linkbtn" href="#help">Find veterinary contacts</a></div></div>`;
+}
+window.addEventListener("scroll",()=>document.getElementById("top").classList.toggle("scrolled",scrollY>25));
+</script>
+</body>
+</html>
